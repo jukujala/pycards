@@ -101,3 +101,12 @@ Example that uploads card images to existing deck in TGC:
 See
 [tgc-utils](https://github.com/jukujala/tgc-utils)
 for more information.
+
+# Learnings
+
+What would I now do differently:
+
+  * In `renderable_card.py` precalculate more common coordinates used in many functions,
+    for example if a card is divided horizontally into two parts which are kinda
+    independent layers. So re-invent layers lol :P
+
