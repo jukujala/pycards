@@ -57,7 +57,7 @@ which does the following:
     `influence_big`.
 
 Example output image:
-![image info](./data/examples/example_victory_card.png).
+![image info](./assets/example_victory_card.png).
 
 ## Generate thematic art with AI
 

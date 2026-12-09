@@ -10,12 +10,12 @@ python generate_victory_cards.py
 # Convert card images to Tabletop Simulator (TTS) deck templates
 python -m tts_utils.create_tts_deck \
     --input data/playing_cards \
-    --back data/playing_back.png \
+    --back assets/playing_back.png \
     --output data/deck_template_playing_cards/
 
 python -m tts_utils.create_tts_deck \
     --input data/battle_victory_cards \
-    --back data/land_back.png \
+    --back assets/land_back.png \
     --output data/deck_template_battle_victory
 
 # Create PDF file for Print & play
@@ -52,8 +52,8 @@ mkdir -p data/card_backs_square/
 rm ./data/card_backs/*
 rm ./data/card_backs_square/*
 rm ./data/card_backs_tgc/*
-cp data/playing_back.png data/card_backs/
-cp data/land_back.png data/card_backs_square/
+cp assets/playing_back.png data/card_backs/
+cp assets/land_back.png data/card_backs_square/
 python -m tgc_utils.convert_card_images \
   --input ./data/card_backs/  \
   --output ./data/card_backs_tgc \
