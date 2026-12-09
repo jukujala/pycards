@@ -25,7 +25,7 @@ def scale_rxy_to_xy(img, rxy):
     return xy
 
 
-def transform_text_to_components(draw, text, font, assets):
+def transform_text_to_components(draw, text, font, assets, assets_padding=0):
     """Transform text with assets to list of individual components: texts and images
 
     :param text: example "hmmm is this a {duck}" where duck refers to image in assets dict
@@ -46,7 +46,7 @@ def transform_text_to_components(draw, text, font, assets):
             asset_name = text_part.replace("{", "").replace("}", "")
             asset_part = assets[asset_name]
             render_lst.append(asset_part)
-            w_lst.append((asset_part.size[0], asset_part.size[1], "img"))
+            w_lst.append((asset_part.size[0]+assets_padding, asset_part.size[1], "img"))
         else:
             # its a string
             render_lst.append(text_part)
@@ -67,6 +67,7 @@ def render_text_with_assets(
     align="center",
     max_width=None,
     transpose=False,
+    assets_padding=0,
 ):
     """Render text that may include assets with {asset_name}
 
@@ -74,12 +75,13 @@ def render_text_with_assets(
 
     :param rxy: center point for drawing text in relative units
     :param text: text to render
+    :param assets_padding: how many empty pixels to add after assets
 
     :return: None, the text is rendered to img
     """
     draw = ImageDraw.Draw(img)
     text = text.encode("utf-8").decode("unicode-escape")
-    render_lst, w_lst = transform_text_to_components(draw, text, font, assets)
+    render_lst, w_lst = transform_text_to_components(draw, text, font, assets, assets_padding)
     if len(render_lst) == 0:
         return
     # calculate full width to be rendered
@@ -150,6 +152,7 @@ def render_text_with_assets(
                 obj = obj.transpose(Image.ROTATE_180)
             img.paste(obj, (int(xnow), int(ynow)), obj.convert("RGBA"))
             xnow += obj.size[0]
+            xnow += assets_padding
             current_has_img = True
 
 
